@@ -91,6 +91,25 @@ svg text{font-family:"Noto Sans KR",sans-serif}
 <section class="tl"><div class="wrap"><div class="days" id="days"></div></div></section>
 
 <style>
+.tr{padding:10px 0 20px}
+.tr h2.t{font-size:24px;font-weight:900;margin-bottom:6px}
+.tr .lead{color:var(--mut);font-size:15px;margin:0 0 16px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:900px}
+.tcard{background:var(--bg2);border-radius:14px;padding:16px;border-top:5px solid var(--c)}
+.tcard h3{font-size:17px;font-weight:900;margin-bottom:8px}
+.tcard table{width:100%;border-collapse:collapse;font-size:14px}
+.tcard td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.tcard td:first-child{font-weight:700;width:34%}
+.tcard td:last-child{color:var(--mut);white-space:nowrap;width:24%}
+@media(max-width:600px){.tcard td{display:block;width:auto;border:0;padding:2px 0}.tcard tr{display:block;border-top:1px solid var(--line);padding:8px 0}.tcard td:last-child{white-space:normal}}
+</style>
+<section class="tr" id="transit"><div class="wrap">
+<h2 class="t">교통편 자세히</h2>
+<p class="lead">대부분 IC 교통카드(ICOCA, 아이폰은 Apple 지갑의 Suica) 하나로 탈 수 있어요. 버스 340엔 말고는 대략적인 요금이에요.</p>
+<div class="tgrid"><div class="tcard" style="--c:var(--d1)"><h3>12/29(화) 고베 → 오사카</h3><table><tbody><tr><td>공항 T2 → 산노미야</td><td>마린에어셔틀 버스 (신키버스), T2 정류장 → 지하철 산노미야역 앞</td><td>약 25분 · 340엔</td></tr><tr><td>산노미야 → 모토마치</td><td>도보 또는 JR 한 정거장</td><td>도보 15분</td></tr><tr><td>엔 → 난킨마치 → 메리켄파크</td><td>도보</td><td>각 5~10분</td></tr><tr><td>메리켄파크 → 산노미야</td><td>도보 10분 → JR 모토마치역에서 한 정거장 (또는 도보 20분)</td><td>약 15분</td></tr><tr><td>산노미야 → 오사카</td><td>JR 고베선 신쾌속 (오사카 방면)</td><td>약 25분 · 약 400엔대</td></tr><tr><td>오사카역 → 호텔</td><td>도보, 3층 연결다리</td><td>약 3분</td></tr><tr><td>호텔 → 톳톳토</td><td>도보</td><td>약 10분</td></tr><tr><td>(선택) 일루미네이션</td><td>미도스지 따라 우메다 → 요도야바시 도보, 미도스지선 요도야바시 → 우메다</td><td>약 30분</td></tr></tbody></table></div><div class="tcard" style="--c:var(--d2)"><h3>12/30(수) USJ → 난바 → 온천</h3><table><tbody><tr><td>호텔 → USJ</td><td>JR 오사카역 → 환상선 니시쿠조 → 유메사키선 유니버설시티 (직통 열차면 환승 없음)</td><td>약 15~20분 · 약 200엔</td></tr><tr><td>USJ → 난바</td><td>JR 유메사키선 → 니시쿠조, 한신 난바선 → 오사카난바</td><td>약 30분 · 약 400엔</td></tr><tr><td>오사카난바역 → 우나기야 하나미치</td><td>도보</td><td>약 10분</td></tr><tr><td>식당 → 글리코 → 혼마치</td><td>도보, 미도스지 일루미네이션 따라</td><td>약 40분</td></tr><tr><td>혼마치 → 벤텐초</td><td>지하철 주오선 (코스모스퀘어 방면), 역에서 연결통로로 온천</td><td>약 7분 · 약 240엔</td></tr><tr><td>벤텐초 → 오사카</td><td>JR 오사카 환상선</td><td>약 10분 · 약 200엔</td></tr><tr><td>오사카역 → 구와도리 → 호텔</td><td>도보</td><td>각 5분</td></tr></tbody></table></div><div class="tcard" style="--c:var(--d3)"><h3>12/31(목) 오사카 → 귀국</h3><table><tbody><tr><td>호텔 → 구로몬시장</td><td>미도스지선 우메다 → 난바, 도보 10분</td><td>약 20분 · 약 240엔</td></tr><tr><td>구로몬 → 신세카이</td><td>사카이스지선 닛폰바시 → 에비스초 (한 정거장) 또는 덴덴타운 지나 도보</td><td>5~15분</td></tr><tr><td>쓰텐카쿠 → 지토세</td><td>도보</td><td>약 10분</td></tr><tr><td>지토세 → 호텔</td><td>미도스지선 도부쓰엔마에 → 우메다</td><td>약 15분 · 약 240엔</td></tr><tr><td>오사카 → 산노미야</td><td>JR 고베선 신쾌속 (산노미야 방면)</td><td>약 25분</td></tr><tr><td>산노미야 → 공항 T2</td><td>마린에어셔틀 버스, 지하철 산노미야역 앞 정류장 (동쪽 출구 2번 계단)</td><td>약 25분 · 340엔</td></tr></tbody></table></div></div>
+<p class="lead" style="margin-top:14px">공항 T2는 포트라이너역이 있는 제1터미널과 떨어진 건물이라, 짐이 있을 때는 T2 정류장에서 바로 타는 마린에어셔틀 버스가 가장 편해요.</p>
+</div></section>
+<style>
 .info{padding:22px 0 40px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .box{background:var(--bg2);border-radius:14px;padding:18px}
