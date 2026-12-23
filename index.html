@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오사카·고베 3일 동선</title>
+<meta name="claude:search" content="A three-day Osaka and Kobe travel itinerary page with an hour-by-hour schedule, a drawn route map with zoomed panels for downtown Kobe and Namba, and a day filter. Each stop links out for directions. Also lists reservations to make and backup restaurants. Like a printed travel plan or a subway-style route timeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10141a);--bg2:light-dark(#f4f5f7,#181d25);--ink:light-dark(#16181d,#eef0f3);--mut:light-dark(#5b616b,#a3aab5);--line:light-dark(#d9dce1,#2c333e);--red:light-dark(#d7372b,#ff6a5c);--d1:light-dark(#1f6fb2,#5aa3e6);--d2:light-dark(#d7372b,#ff6a5c);--d3:light-dark(#7a4fd0,#a98bff);--lit:light-dark(#d9a400,#ffd24a);--sea:light-dark(#cfe2f1,#132638);--land:light-dark(#f4f0e8,#1e2128);--mtn:light-dark(#d9e4cc,#25301f);--wat:light-dark(#8fbfe3,#2f5a80);--road:light-dark(#ffffff,#3a404b);--rcase:light-dark(#d6d0c4,#11141a);--rail:light-dark(#6b6f78,#8a909b);--bld:light-dark(#c9c3b6,#4a505c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:26px 0 22px}
+header h1{font-size:clamp(32px,7vw,52px);font-weight:900;letter-spacing:-.02em}
+header p{margin:8px 0 0;font-size:16px;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px}
+.meta span{background:rgba(255,255,255,.16);padding:4px 10px;border-radius:6px}
+</style>
+<header><div class="wrap">
+<h1>오사카·고베 3일 동선</h1>
+<p>12/29(화) 16:00 고베공항 도착 → 12/31(목) 17:00 고베공항 출발</p>
+<div class="meta"><span>숙소: 호텔 한큐 레스파이어 오사카 (우메다)</span><span>USJ 12/30 08:00~22:00</span></div>
+</div></header>
+
+<style>
+.mapsec{padding:22px 0 8px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--d1);outline-offset:2px}
+.maps{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:900px){.maps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.maps .ov{grid-column:1/-1}}
+@media(max-width:520px){.maps{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg2);border-radius:14px;padding:12px 12px 6px}
+.panel h3{font-size:15px;font-weight:700;margin:0 0 4px}
+.panel svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--sea)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.key i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0}
+svg text{font-family:"Noto Sans KR",sans-serif}
+.rt{fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;transition:opacity .2s}
+.st{transition:opacity .2s}
+.off{opacity:.12}
+</style>
+<section class="mapsec"><div class="wrap">
+<div class="tabs" role="group" aria-label="날짜 선택">
+<button data-d="0" aria-pressed="true">전체</button>
+<button data-d="1" aria-pressed="false">12/29 고베</button>
+<button data-d="2" aria-pressed="false">12/30 USJ·난바</button>
+<button data-d="3" aria-pressed="false">12/31 귀국</button>
+</div>
+<div class="maps">
+<div class="panel ov"><h3>전체 이동</h3><svg id="m0" role="img" aria-label="고베공항, 고베 시내, USJ, 소라니와 온천, 난바, 우메다 호텔을 잇는 3일 이동 경로"></svg></div>
+<div class="panel"><h3>고베 시내 확대</h3><svg id="m1" role="img" aria-label="산노미야, 스테이크하우스 엔, 난킨마치, 포트타워, 모자이크, JR 고베역 도보 경로"></svg></div>
+<div class="panel"><h3>난바 확대</h3><svg id="m2" role="img" aria-label="토후지, 글리코 간판, 미도스지 일루미네이션, 혼마치역, 구로몬시장, 신사이바시 경로"></svg></div>
+</div>
+<div class="key"><span><i style="background:var(--d1)"></i>12/29</span><span><i style="background:var(--d2)"></i>12/30</span><span><i style="background:var(--d3)"></i>12/31</span><span><i style="background:var(--lit)"></i>미도스지 일루미네이션</span><span><i style="background:var(--rail)"></i>철도</span><span><i style="background:var(--bld)"></i>건물·상점가</span></div>
+<p class="note">해안선과 전체 지도의 철도·고속도로는 공개 지리 데이터로 그렸고, 확대 지도의 도로·건물과 산지·강은 대략적인 위치예요. 경로는 장소를 직선으로 이은 것이라 실제 길과는 달라요. 길찾기는 아래 일정의 '길찾기'를 누르세요.</p>
+</div></section>
+
+<style>
+.tl{padding:26px 0 10px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.day h2{font-size:22px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.day h2 b{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.row,.seg{display:grid;grid-template-columns:50px 22px minmax(0,1fr)}
+.tm{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;padding-top:1px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c);margin:3px auto 0}
+.dot.f{background:var(--c)}
+.nm{font-size:16px;font-weight:700}
+.sb{font-size:14px;color:var(--mut)}
+.go{font-size:13px;font-weight:500;color:var(--c);text-decoration:none;margin-left:6px;white-space:nowrap}
+.go:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.seg{min-height:34px}
+.ln{width:0;margin:0 auto;border-left:3px solid var(--c);opacity:.55}
+.ln.w{border-left-style:dotted;opacity:.8}
+.ln.l{border-left-color:var(--lit);opacity:1}
+.mv{font-size:13px;color:var(--mut);align-self:center;padding:5px 0}
+</style>
+<section class="tl"><div class="wrap"><div class="days" id="days"></div></div></section>
+
+<style>
+.info{padding:22px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.box{background:var(--bg2);border-radius:14px;padding:18px}
+.box h2{font-size:20px;font-weight:900;margin-bottom:10px}
+.box h3{font-size:15px;font-weight:700;margin:14px 0 6px}
+.box ul{margin:0;padding-left:18px}
+.box li{margin:6px 0}
+.box .sb{display:block}
+.box a{color:var(--d1)}
+</style>
+<section class="info"><div class="wrap grid">
+<div class="box"><h2>예약·확인할 것</h2>
+<ul>
+<li><b>USJ 입장권·익스프레스 패스</b><span class="sb">16:10에 나오니 익스프레스 패스가 특히 중요</span></li>
+<li><b>12/29 18:30 스테이크하우스 엔</b><span class="sb">+81 78-333-8125</span></li>
+<li><b>12/30 17:00 스시 토후지</b><span class="sb">+81 6-6647-6230 · 30일 영업 여부 확인</span></li>
+<li><b>소라니와 온천 12/30 휴관 여부</b><span class="sb">한 달에 하루 비정기 휴관, 공식 사이트 달력 확인</span></li>
+</ul>
+<h3>참고</h3>
+<ul>
+<li>소라니와 온천: 연말 요금 3,630엔 + 입욕세 150엔, 유카타·수건 포함, 예약 없이 입장, 마지막 입장 22:00</li>
+<li>미도스지 일루미네이션: 12/31까지, 17:00~25:00, 무료</li>
+<li>USJ는 나오면 당일 재입장 불가</li>
+</ul></div>
+<div class="box"><h2>후보 음식점</h2>
+<h3>12/29 고베규</h3>
+<ul>
+<li><b>스테이크하우스 ZEN 산노미야점</b><span class="sb">9층 철판구이, 29일 영업 확인, 주문 마감 21:00 · +81 78-392-2989</span></li>
+<li><b>스테이크랜드 고베점</b><span class="sb">가성비 철판구이, 고베규 180g 디너 7,480엔 · +81 78-332-1653</span></li>
+<li><b>고베규 야키니쿠 오카토라 산노미야</b><span class="sb">직접 굽는 야키니쿠, 23:00까지, 29일 영업 확인 필요 · +81 78-381-8729</span></li>
+</ul>
+<h3>12/30 스시</h3>
+<ul>
+<li><b>간코 스시 도톤보리점</b><span class="sb">151석, 22:30까지, 연말 요금 10% 추가 · +81 50-1720-2721</span></li>
+<li><b>하루키야 우라난바점</b><span class="sb">현지 분위기 스시 이자카야, 30일 영업 확인 필요 · +81 6-6647-7117</span></li>
+<li><b>스시로 도톤보리점</b><span class="sb">저렴한 회전초밥, 23:00까지 · +81 6-6121-6731</span></li>
+</ul></div>
+</div></section>
+
+<script src="data/land-overview.js"></script>
+<script src="data/land-detail.js"></script>
+<script src="data/lines.js"></script>
+<script>
+{
+const P={
+air:[34.6378,135.2265,'고베공항 T2'],sann:[34.6946,135.1955,'산노미야'],en:[34.6880,135.1908,'스테이크하우스 엔'],nan:[34.6882,135.1881,'난킨마치'],port:[34.6826,135.1867,'포트타워'],mos:[34.6800,135.1846,'모자이크'],jrk:[34.6795,135.1781,'JR 고베역'],
+hotel:[34.7047,135.4961,'호텔 (우메다)'],usj:[34.6657,135.4323,'USJ'],sora:[34.6704,135.4595,'소라니와 온천'],
+tofu:[34.6665,135.5050,'스시 토후지'],glico:[34.6689,135.5011,'글리코 간판'],shin:[34.6725,135.5014,'신사이바시'],hom:[34.6823,135.4980,'혼마치역'],kuro:[34.6654,135.5062,'구로몬시장'],
+kobe:[34.690,135.192,'고베 시내'],namba:[34.668,135.503,'난바']
+};
+const D=[
+{c:'--d1',t:'12/29(화) 고베',r:[
+['16:00','고베공항 제2터미널','입국심사, 짐 찾기','','air','t','셔틀버스 + 포트라이너 (약 20분)'],
+['17:00','산노미야','코인로커에 짐 보관','','sann','w','도보 15분 또는 JR 한 정거장'],
+['18:30','스테이크하우스 엔','고베규 저녁 (모토마치)','f','en','w','도보 5분'],
+['20:00','난킨마치 → 메리켄파크','포트타워 야경, 마지막 입장 22:30','','port','w','도보 10분'],
+['21:00','하버랜드 모자이크','항구 산책','','mos','t','JR 고베역 → 산노미야(짐) → 오사카역'],
+['23:00','호텔 한큐 레스파이어','체크인','','hotel']]},
+{c:'--d2',t:'12/30(수) USJ · 난바 · 온천',r:[
+['07:00','USJ','08:00 개장 · 닌텐도 월드 → 해리포터 → 미니언','','usj','t','16:10 퇴장, 니시쿠조 환승 → 닛폰바시'],
+['17:00','스시 토후지','우라난바, 이른 저녁','f','tofu','w','도보 5분'],
+['18:00','도톤보리 글리코 간판','야경 사진','','glico','l','미도스지 일루미네이션 따라 도보 약 30분'],
+['18:50','혼마치역','피곤하면 신사이바시에서 지하철','','hom','t','주오선 → 벤텐초 (약 10분)'],
+['19:15','소라니와 온천','마지막 입장 22:00','','sora','t','JR 환상선 → 오사카역 (약 10분)'],
+['22:30','호텔 도착','휴식','','hotel']]},
+{c:'--d3',t:'12/31(목) 오사카 → 귀국',r:[
+['08:00','호텔 체크아웃','짐 맡기기','','hotel','t','미도스지선 → 닛폰바시'],
+['09:00','구로몬시장','아침 겸 먹거리','f','kuro','w','도보 10분'],
+['10:00','신사이바시 쇼핑','11:00 이른 점심','','shin','t','미도스지선 → 우메다'],
+['12:00','호텔에서 짐 찾기','13:20 오사카역 출발','','hotel','t','JR → 산노미야 → 포트라이너'],
+['15:00','고베공항 제2터미널','수속, 17:00 출발','','air']]}
+];
+const gm=k=>'https://www.google.com/maps/search/?api=1&query='+P[k][0]+','+P[k][1];
+document.getElementById('days').innerHTML=D.map(d=>`<div class="day" style="--c:var(${d.c})"><h2><b></b>${d.t}</h2>`+d.r.map(x=>`<div class="row"><div class="tm">${x[0]}</div><div><div class="dot ${x[3]}"></div></div><div><div class="nm">${x[1]}<a class="go" href="${gm(x[4])}" target="_blank" rel="noopener">길찾기</a></div><div class="sb">${x[2]}</div></div></div>`+(x[5]?`<div class="seg"><div></div><div class="ln ${x[5]=='w'?'w':x[5]=='l'?'l':''}"></div><div class="mv">${x[6]}</div></div>`:'')).join('')+'</div>').join('');
+
+const M=[
+{id:'m0',w:600,h:300,pad:46,
+ n:[['air','r'],['kobe','l'],['usj','b'],['sora','t'],['hotel','r'],['namba','r']],
+ r:[[1,['air','kobe','hotel']],[2,['hotel','usj','namba','sora','hotel']],[3,['hotel','namba','hotel','kobe','air']]],
+ ne:1,bld:[[135.4904,34.7053,'스카이빌딩'],[135.4290,34.6545,'가이유칸','b'],[135.5136,34.6460,'아베노하루카스'],[135.5262,34.6873,'오사카성']],
+ bb:[34.628,34.760,135.172,135.535],
+ mtn:[[135.10,34.716],[135.172,34.709],[135.20,34.707],[135.23,34.712],[135.26,34.722],[135.29,34.733],[135.33,34.752],[135.36,34.80],[135.10,34.80]],
+ riv:[[[135.56,34.745],[135.53,34.735],[135.50,34.722],[135.47,34.71],[135.45,34.697],[135.425,34.683]]],
+ lb:[[135.30,34.645,'오사카만'],[135.21,34.735,'롯코산지'],[135.485,34.722,'요도강']]},
+{id:'m1',w:300,h:300,pad:34,
+ n:[['sann','r'],['en','t'],['nan','l'],['port','r'],['mos','b'],['jrk','b']],
+ r:[[1,['sann','en','nan','port','mos','jrk']]],
+ bb:[34.6775,34.6965,135.1755,135.1985],
+ lb:[[135.1950,34.6790,'고베항'],[135.1940,34.6868,'구거류지']],
+ rail:[[[135.1985,34.6956],[135.1955,34.6946],[135.1868,34.6893],[135.1781,34.6795],[135.1755,34.6778]]],
+ roads:[[[135.1960,34.6965],[135.1965,34.6830]],[[135.1985,34.6918],[135.1900,34.6872],[135.1820,34.6828],[135.1755,34.6798]]],
+ arc:[[[135.1958,34.6933],[135.1900,34.6906],[135.1850,34.6880]]],
+ rl:[[135.1972,34.6858,'플라워로드',90],[135.1795,34.6826,'국도 2호',0]],
+ bld:[[135.1952,34.6899,'고베시청'],[135.1893,34.6812,'오리엔탈호텔']]},
+{id:'m2',w:300,h:300,pad:34,
+ n:[['hom','r'],['shin','l'],['glico','l'],['tofu','r'],['kuro','b']],
+ r:[[2,['tofu','glico']],[3,['kuro','shin']]],lit:['glico','shin','hom'],
+ bb:[34.6635,34.6845,135.4950,135.5085],
+ riv:[[[135.4950,34.6702],[135.4985,34.6692],[135.5025,34.6686],[135.5060,34.6684],[135.5085,34.6690]]],
+ roads:[[[135.5008,34.6635],[135.4997,34.6845]],[[135.5058,34.6635],[135.5068,34.6845]],[[135.4950,34.6752],[135.5085,34.6755]],[[135.4950,34.6815],[135.5085,34.6818]],[[135.4950,34.6660],[135.5085,34.6662]]],
+ arc:[[[135.5017,34.6690],[135.5015,34.6790]]],
+ rl:[[135.5077,34.6790,'사카이스지',90],[135.5025,34.6757,'나가호리도리',0],[135.5025,34.6820,'주오오도리',0],[135.4953,34.6664,'센니치마에도리',0]],
+ bld:[[135.5030,34.6645,'난바역','b']],
+ lb:[[135.5070,34.6697,'도톤보리강'],[135.4975,34.6720,'아메리카무라']],rl2:[[135.4991,34.6700,'미도스지',90]]}
+];
+const off={r:[10,4,'start'],l:[-10,4,'end'],t:[0,-11,'middle'],b:[0,20,'middle']};
+const dayOf={air:[1,3],kobe:[1,3],hotel:[1,2,3],usj:[2],sora:[2],namba:[2,3],sann:[1],en:[1],nan:[1],port:[1],mos:[1],jrk:[1],hom:[2],shin:[2,3],glico:[2],tofu:[2],kuro:[3]};
+const col=['','var(--d1)','var(--d2)','var(--d3)'];
+M.forEach(m=>{
+ const [la0,la1,lo0,lo1]=m.bb,k=Math.cos(34.68*Math.PI/180);
+ const sx=(m.w-2*m.pad)/((lo1-lo0)*k),sy=(m.h-2*m.pad)/(la1-la0),s=Math.min(sx,sy);
+ const ox=(m.w-(lo1-lo0)*k*s)/2,oy=(m.h-(la1-la0)*s)/2;
+ const xy=q=>[ox+(P[q][1]-lo0)*k*s,oy+(la1-P[q][0])*s];
+ let g='';
+ if(m.id=='m2')g+=`<rect width="${m.w}" height="${m.h}" style="fill:var(--land)"/>`;
+ const pl=a=>a.map(([lo,la])=>[ox+(lo-lo0)*k*s,oy+(la1-la)*s].map(v=>v.toFixed(1)).join(',')).join(' ');
+ (m.id=="m2"?[]:(window.LAND||{})[m.id]||[]).forEach(p=>{g+=`<path fill-rule="evenodd" style="fill:var(--land);stroke:var(--wat);stroke-width:.8" d="${p.map(r=>'M'+pl(r).replace(/ /g,'L')+'Z').join('')}"/>`});
+ if(m.mtn)g+=`<polygon points="${pl(m.mtn)}" style="fill:var(--mtn)"/>`;
+ (m.riv||[]).forEach(r=>{g+=`<polyline points="${pl(r)}" style="fill:none;stroke:var(--wat);stroke-width:${m.id=='m0'?3:6};stroke-linecap:round"/>`});
+ if(m.ne&&window.NE){NE.roads.forEach(r=>{g+=`<polyline points="${pl(r)}" style="fill:none;stroke:var(--rcase);stroke-width:5"/><polyline points="${pl(r)}" style="fill:none;stroke:var(--road);stroke-width:3"/>`});NE.railroads.forEach(r=>{g+=`<polyline points="${pl(r)}" style="fill:none;stroke:var(--rail);stroke-width:1.6;stroke-dasharray:5 3"/>`})}
+ (m.roads||[]).forEach(r=>{g+=`<polyline points="${pl(r)}" style="fill:none;stroke:var(--rcase);stroke-width:9;stroke-linecap:round"/><polyline points="${pl(r)}" style="fill:none;stroke:var(--road);stroke-width:6;stroke-linecap:round"/>`});
+ (m.arc||[]).forEach(r=>{g+=`<polyline points="${pl(r)}" style="fill:none;stroke:var(--bld);stroke-width:4;stroke-dasharray:2 3"/>`});
+ (m.rail||[]).forEach(r=>{g+=`<polyline points="${pl(r)}" style="fill:none;stroke:var(--rail);stroke-width:4"/><polyline points="${pl(r)}" style="fill:none;stroke:var(--bg2);stroke-width:2;stroke-dasharray:6 6"/>`});
+ (m.bld||[]).forEach(([lo,la,t,p])=>{const[x,y]=pl([[lo,la]]).split(',').map(Number);g+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" style="fill:var(--bld)"/><text x="${x}" y="${p=='b'?y+18:y-9}" text-anchor="middle" style="font-size:11px;fill:var(--mut);paint-order:stroke;stroke:var(--land);stroke-width:3px">${t}</text>`});
+ [...(m.rl||[]),...(m.rl2||[])].forEach(([lo,la,t,r])=>{const[x,y]=pl([[lo,la]]).split(',');g+=`<text transform="translate(${x},${y}) rotate(${r})" text-anchor="${r?'middle':'start'}" dy="${r?0:-7}" style="font-size:11px;fill:var(--mut);paint-order:stroke;stroke:var(--land);stroke-width:3px">${t}</text>`});
+ (m.lb||[]).forEach(([lo,la,t])=>{const[x,y]=pl([[lo,la]]).split(',');g+=`<text x="${x}" y="${y}" text-anchor="middle" style="font-size:12px;font-style:italic;fill:var(--mut)">${t}</text>`});
+ if(m.lit){g+=`<polyline class="rt" data-d="2" points="${m.lit.map(q=>xy(q).join(',')).join(' ')}" style="stroke:var(--lit);stroke-width:7;opacity:.85"/>`}
+ m.r.forEach(([d,seq],i)=>{
+  const o=(d-2)*3.5;
+  g+=`<polyline class="rt" data-d="${d}" points="${seq.map(q=>{const p=xy(q);return (p[0]+o)+','+(p[1]+o)}).join(' ')}" style="stroke:${col[d]}"/>`;
+ });
+ m.n.forEach(([q,side])=>{
+  const [x,y]=xy(q),[dx,dy,a]=off[side];
+  g+=`<g class="st" data-days="${dayOf[q].join(' ')}"><circle cx="${x}" cy="${y}" r="6.5" style="fill:var(--bg);stroke:var(--ink);stroke-width:2.5"/><text x="${x+dx}" y="${y+dy}" text-anchor="${a}" style="font-size:${m.id=='m0'?15:14}px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--bg2);stroke-width:4px">${P[q][2]}</text></g>`;
+ });
+ const svg=document.getElementById(m.id);
+ svg.setAttribute('viewBox',`0 0 ${m.w} ${m.h}`);
+ svg.innerHTML=g;
+});
+
+const bs=[...document.querySelectorAll('.tabs button')];
+bs.forEach(b=>b.addEventListener('click',()=>{
+ const d=b.dataset.d;
+ bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.rt').forEach(e=>e.classList.toggle('off',d!='0'&&e.dataset.d!=d));
+ document.querySelectorAll('.st').forEach(e=>e.classList.toggle('off',d!='0'&&!e.dataset.days.split(' ').includes(d)));
+ try{localStorage.setItem('tripDay',d)}catch(e){}
+}));
+try{const s=localStorage.getItem('tripDay');if(s)bs.find(b=>b.dataset.d==s)?.click()}catch(e){}
+}
+</script>
+</body>
+</html>
